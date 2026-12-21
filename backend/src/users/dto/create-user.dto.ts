@@ -25,6 +25,11 @@ export class CreateUserDto {
   @MinLength(6)
   @IsNotEmpty()
   password: string;
+  
+  @IsString()
+  @MinLength(6)
+  @IsNotEmpty()
+  confirmPassword: string;
 
   @IsString()
   @IsNotEmpty()
