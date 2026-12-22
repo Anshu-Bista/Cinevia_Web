@@ -51,6 +51,8 @@ export class UsersService {
     //duplicate-key error handling
     try {
       await user.save();
+      console.log('Database:', this.userModel.db.name);
+console.log('Collection:', this.userModel.collection.name);
     } catch (error: any) {
       if (error.code === 11000) {
         throw new BadRequestException('Email or phone number already exists');
