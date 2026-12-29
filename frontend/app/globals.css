@@ -1,26 +1,63 @@
+
 @import "tailwindcss";
 
+/* Cinevia Theme Colors */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Main backgrounds */
+  --background: #101010;
+  --surface: #1C1C1C;
+  --card: #242424;
+
+  /* Primary and secondary accents */
+  --primary: #C09105;
+  --primary-light: #D6AA24;
+  --selected-surface: #29251A;
+  --secondary: #9C6ADE;
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --text-muted: #777777;
+  --text-black: #000000;
+
+  /* Other */
+  --divider: #333333;
+  --error: #CF6679;
+  --success: #6CEC70;
 }
 
+/* Tailwind Theme Variables */
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-selected-surface: var(--selected-surface);
+  --color-secondary: var(--secondary);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-black: var(--text-black);
+
+  --color-divider: var(--divider);
+  --color-error: var(--error);
+  --color-success: var(--success);
+
+  --font-sans: var(--font-poppins);
+  --font-heading: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Global Styles */
+* {
+  box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-primary);
+  font-family: var(--font-poppins), sans-serif;
 }
