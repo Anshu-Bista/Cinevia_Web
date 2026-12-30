@@ -1,29 +1,28 @@
-
 @import "tailwindcss";
 
 /* Cinevia Theme Colors */
 :root {
   /* Main backgrounds */
   --background: #101010;
-  --surface: #1C1C1C;
+  --surface: #1c1c1c;
   --card: #242424;
 
   /* Primary and secondary accents */
-  --primary: #C09105;
-  --primary-light: #D6AA24;
-  --selected-surface: #29251A;
-  --secondary: #9C6ADE;
+  --primary: #c09105;
+  --primary-light: #d6aa24;
+  --selected-surface: #29251a;
+  --secondary: #9c6ade;
 
   /* Text */
-  --text-primary: #FFFFFF;
-  --text-secondary: #B3B3B3;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
   --text-muted: #777777;
   --text-black: #000000;
 
   /* Other */
   --divider: #333333;
-  --error: #CF6679;
-  --success: #6CEC70;
+  --error: #cf6679;
+  --success: #6cec70;
 }
 
 /* Tailwind Theme Variables */
@@ -60,4 +59,20 @@ body {
   background: var(--background);
   color: var(--text-primary);
   font-family: var(--font-poppins), sans-serif;
+}
+
+.registration-background {
+  background-image: url("/images/bg.png");
+  background-position: 70% center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: var(--background);
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .registration-background {
+    background-size: 1640px 724px;
+    background-position: center top;
+  }
 }
