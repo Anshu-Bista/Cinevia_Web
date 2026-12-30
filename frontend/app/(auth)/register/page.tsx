@@ -18,6 +18,7 @@ export default function RegistrationPage() {
 
   const [isPasswordHidden, setIsPasswordHidden] = useState(true);
   const [isConfirmPasswordHidden, setIsConfirmPasswordHidden] = useState(true);
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   const handleRegister = async () => {
     const dto = new RegisterDto();
@@ -26,7 +27,17 @@ export default function RegistrationPage() {
     dto.mobile = mobile;
     dto.password = password;
     dto.confirmPassword = confirmPassword;
+
     const errors = await validate(dto);
+    const newErrors: Record<string, string> = {};
+
+    errors.forEach((error) => {
+      if (error.constraints) {
+        newErrors[error.property] = Object.values(error.constraints)[0];
+      }
+    });
+
+    setFormErrors(newErrors);
 
     if (errors.length > 0) {
       console.log(errors);
@@ -56,11 +67,11 @@ export default function RegistrationPage() {
             />
 
             <h1 className="mt-2 text-lg font-bold text-white">
-              Every story begins somewhere.
+              Welcome back to the movies.
             </h1>
 
             <p className="mt-2 max-w-[500px] text-white">
-              Create your account and let your next movie adventure begin.
+              Your next favorite story is just a ticket away
             </p>
           </div>
 
@@ -68,18 +79,30 @@ export default function RegistrationPage() {
             {/* Name */}
             <Input
               value={name}
-              onChange={setName}
+              onChange={(value) => {
+                setName(value);
+                setFormErrors((prev) => ({
+                  ...prev,
+                  name: "",
+                }));
+              }}
               labelText="Name"
-              errorText="Please enter your name."
+              error={formErrors.name}
               suffixIcon={<UserRound size={20} />}
             />
 
             {/* Email */}
             <Input
               value={email}
-              onChange={setEmail}
+              onChange={(value) => {
+                setEmail(value);
+                setFormErrors((prev) => ({
+                  ...prev,
+                  email: "",
+                }));
+              }}
               labelText="Email"
-              errorText="Please enter your email."
+              error={formErrors.email}
               keyboardType="email"
               suffixIcon={<Mail size={20} />}
             />
@@ -87,9 +110,15 @@ export default function RegistrationPage() {
             {/* Mobile Number */}
             <Input
               value={mobile}
-              onChange={setMobile}
+              onChange={(value) => {
+                setMobile(value);
+                setFormErrors((prev) => ({
+                  ...prev,
+                  mobile: "",
+                }));
+              }}
               labelText="Mobile Number"
-              errorText="Please enter your mobile number."
+              error={formErrors.mobile}
               keyboardType="tel"
               suffixIcon={<Phone size={20} />}
             />
@@ -97,9 +126,15 @@ export default function RegistrationPage() {
             {/* Password */}
             <Input
               value={password}
-              onChange={setPassword}
+              onChange={(value) => {
+                setPassword(value);
+                setFormErrors((prev) => ({
+                  ...prev,
+                  password: "",
+                }));
+              }}
               labelText="Password"
-              errorText="Please enter your password."
+              error={formErrors.password}
               isObscure={isPasswordHidden}
               suffixIcon={
                 isPasswordHidden ? <EyeOff size={20} /> : <Eye size={20} />
@@ -110,9 +145,15 @@ export default function RegistrationPage() {
             {/* Confirm Password */}
             <Input
               value={confirmPassword}
-              onChange={setConfirmPassword}
+              onChange={(value) => {
+                setConfirmPassword(value);
+                setFormErrors((prev) => ({
+                  ...prev,
+                  confirmPassword: "",
+                }));
+              }}
               labelText="Confirm Password"
-              errorText="Please confirm your password."
+              error={formErrors.confirmPassword}
               isObscure={isConfirmPasswordHidden}
               suffixIcon={
                 isConfirmPasswordHidden ? (

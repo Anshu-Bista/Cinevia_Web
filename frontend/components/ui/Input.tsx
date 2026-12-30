@@ -1,13 +1,11 @@
 
-"use client";
-
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 
 interface InputProps {
   value: string;
   onChange: (value: string) => void;
   labelText: string;
-  errorText: string;
+  error?: string;
   isObscure?: boolean;
   suffixIcon?: ReactNode;
   onSuffixPressed?: () => void;
@@ -19,22 +17,12 @@ export default function Input({
   value,
   onChange,
   labelText,
-  errorText,
+  error ="",
   isObscure = false,
   suffixIcon,
   onSuffixPressed,
-  validator,
   keyboardType = "text",
 }: InputProps) {
-  const [error, setError] = useState("");
-
-  const validateInput = () => {
-    if (validator) {
-      setError(validator(value) ?? "");
-    } else {
-      setError(value.trim() === "" ? errorText : "");
-    }
-  };
 
   return (
     <div className="w-full">
@@ -44,9 +32,7 @@ export default function Input({
           value={value}
           onChange={(e) => {
             onChange(e.target.value);
-            if (error) setError("");
           }}
-          onBlur={validateInput}
           placeholder=" "
           aria-label={labelText}
           aria-invalid={!!error}
