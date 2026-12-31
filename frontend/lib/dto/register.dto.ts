@@ -7,6 +7,7 @@ export class RegisterDto {
   @IsNotEmpty({ message: "Please enter your name." })
   name: string = "";
 
+  
   // Email validation
   @IsEmail({}, { message: "Enter a valid email address." })
   email = "";

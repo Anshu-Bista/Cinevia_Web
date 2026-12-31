@@ -3,47 +3,28 @@ import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import TextButton from "@/components/ui/TextButton";
 import { RegisterDto } from "@/lib/dto/register.dto";
-import { validate } from "class-validator";
+import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { Eye, EyeOff, Mail, Phone, UserRound } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 export default function RegistrationPage() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-
   const [isPasswordHidden, setIsPasswordHidden] = useState(true);
   const [isConfirmPasswordHidden, setIsConfirmPasswordHidden] = useState(true);
-  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  const handleRegister = async () => {
-    const dto = new RegisterDto();
-    dto.name = name;
-    dto.email = email;
-    dto.mobile = mobile;
-    dto.password = password;
-    dto.confirmPassword = confirmPassword;
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterDto>({
+    resolver: classValidatorResolver(RegisterDto),
+  });
 
-    const errors = await validate(dto);
-    const newErrors: Record<string, string> = {};
-
-    errors.forEach((error) => {
-      if (error.constraints) {
-        newErrors[error.property] = Object.values(error.constraints)[0];
-      }
-    });
-
-    setFormErrors(newErrors);
-
-    if (errors.length > 0) {
-      console.log(errors);
-      return;
-    }
-    console.log("Registration is valid");
+  const handleRegister = (data: RegisterDto) => {
+    alert("Registration validation successful. Ready to send to backend!");
+    console.log("Registration form data:", data);
   };
 
   const router = useRouter();
@@ -51,13 +32,13 @@ export default function RegistrationPage() {
   return (
     <div>
       <main
-        className="registration-background ml-4 min-h-screen w-full overflow-y-auto"
+        className="registration-background min-h-screen w-full overflow-x-hidden lg:ml-4"
         style={{
           backgroundImage: "url('/images/bg.png')",
         }}
       >
-        <div className="relative left-[-360px]">
-          <div className="ml-155 flex flex-col items-start px-2 pb-10 pt-[90px] ">
+        <div className="relative left-0 flex min-h-screen flex-col items-center xl:left-[-360px]">
+          <div className="mx-auto flex flex-col items-center px-4 pb-8 pt-12 text-center xl:ml-155 xl:items-start xl:pt-[90px] xl:text-left">
             <Image
               src="/images/logo.png"
               alt="Cinevia"
@@ -75,66 +56,38 @@ export default function RegistrationPage() {
             </p>
           </div>
 
-          <div className="mx-auto flex w-[90%] max-w-[450px] flex-col gap-[14px] sm:w-[70%] lg:w-[30%]">
+          <div className="mx-auto flex w-[90%] max-w-[450px] flex-col gap-[14px] sm:w-[85%] md:w-[70%] xl:w-[30%]">
             {/* Name */}
             <Input
-              value={name}
-              onChange={(value) => {
-                setName(value);
-                setFormErrors((prev) => ({
-                  ...prev,
-                  name: "",
-                }));
-              }}
+              registration={register("name")}
               labelText="Name"
-              error={formErrors.name}
+              error={errors.name?.message}
               suffixIcon={<UserRound size={20} />}
             />
 
             {/* Email */}
             <Input
-              value={email}
-              onChange={(value) => {
-                setEmail(value);
-                setFormErrors((prev) => ({
-                  ...prev,
-                  email: "",
-                }));
-              }}
+              registration={register("email")}
               labelText="Email"
-              error={formErrors.email}
+              error={errors.email?.message}
               keyboardType="email"
               suffixIcon={<Mail size={20} />}
             />
 
             {/* Mobile Number */}
             <Input
-              value={mobile}
-              onChange={(value) => {
-                setMobile(value);
-                setFormErrors((prev) => ({
-                  ...prev,
-                  mobile: "",
-                }));
-              }}
+              registration={register("mobile")}
               labelText="Mobile Number"
-              error={formErrors.mobile}
+              error={errors.mobile?.message}
               keyboardType="tel"
               suffixIcon={<Phone size={20} />}
             />
 
             {/* Password */}
             <Input
-              value={password}
-              onChange={(value) => {
-                setPassword(value);
-                setFormErrors((prev) => ({
-                  ...prev,
-                  password: "",
-                }));
-              }}
+              registration={register("password")}
               labelText="Password"
-              error={formErrors.password}
+              error={errors.password?.message}
               isObscure={isPasswordHidden}
               suffixIcon={
                 isPasswordHidden ? <EyeOff size={20} /> : <Eye size={20} />
@@ -144,16 +97,9 @@ export default function RegistrationPage() {
 
             {/* Confirm Password */}
             <Input
-              value={confirmPassword}
-              onChange={(value) => {
-                setConfirmPassword(value);
-                setFormErrors((prev) => ({
-                  ...prev,
-                  confirmPassword: "",
-                }));
-              }}
+              registration={register("confirmPassword")}
               labelText="Confirm Password"
-              error={formErrors.confirmPassword}
+              error={errors.confirmPassword?.message}
               isObscure={isConfirmPasswordHidden}
               suffixIcon={
                 isConfirmPasswordHidden ? (
@@ -166,10 +112,11 @@ export default function RegistrationPage() {
                 setIsConfirmPasswordHidden(!isConfirmPasswordHidden)
               }
             />
+
             {/* Register Button */}
             <Button
               text="Create Account"
-              onClick={handleRegister}
+              onClick={handleSubmit(handleRegister)}
               width="100%"
               height={55}
             />

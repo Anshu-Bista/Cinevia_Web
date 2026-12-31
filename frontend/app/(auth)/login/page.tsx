@@ -2,41 +2,28 @@
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import TextButton from "@/components/ui/TextButton";
-import { RegisterDto } from "@/lib/dto/register.dto";
-import { validate } from "class-validator";
+import { LoginDto } from "@/lib/dto/login.dto";
+import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { Eye, EyeOff, Mail } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 
-export default function RegistrationPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
+export default function LoginPage() {
   const [isPasswordHidden, setIsPasswordHidden] = useState(true);
-  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  const handleRegister = async () => {
-    const dto = new RegisterDto();
-    dto.email = email;
-    dto.password = password;
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginDto>({
+    resolver: classValidatorResolver(LoginDto),
+  });
 
-    const errors = await validate(dto);
-    const newErrors: Record<string, string> = {};
-
-    errors.forEach((error) => {
-      if (error.constraints) {
-        newErrors[error.property] = Object.values(error.constraints)[0];
-      }
-    });
-
-    setFormErrors(newErrors);
-
-    if (errors.length > 0) {
-      console.log(errors);
-      return;
-    }
-    console.log("Registration is valid");
+  const handleLogin = (data: LoginDto) => {
+    alert("Login validation successful. Ready to send to backend!");
+    console.log("Login form data:", data);
   };
 
   const router = useRouter();
@@ -44,13 +31,13 @@ export default function RegistrationPage() {
   return (
     <div>
       <main
-        className="registration-background ml-4 min-h-screen w-full overflow-y-auto"
+        className="registration-background min-h-screen w-full overflow-x-hidden lg:ml-4"
         style={{
           backgroundImage: "url('/images/bg.png')",
         }}
       >
-        <div className="relative left-[-360px]">
-          <div className="ml-155 flex flex-col items-start px-2 pb-10 pt-[90px] ">
+        <div className="relative left-0 flex min-h-screen flex-col items-center xl:left-[-360px]">
+          <div className="mx-auto flex flex-col items-center px-4 pb-8 pt-12 text-center xl:ml-155 xl:items-start xl:pt-[90px] xl:text-left">
             <Image
               src="/images/logo.png"
               alt="Cinevia"
@@ -68,35 +55,21 @@ export default function RegistrationPage() {
             </p>
           </div>
 
-          <div className="mx-auto flex w-[90%] max-w-[450px] flex-col gap-[14px] sm:w-[70%] lg:w-[30%]">
+          <div className="mx-auto flex w-[90%] max-w-[450px] flex-col gap-[14px] sm:w-[85%] md:w-[70%] xl:w-[30%]">
             {/* Email */}
             <Input
-              value={email}
-              onChange={(value) => {
-                setEmail(value);
-                setFormErrors((prev) => ({
-                  ...prev,
-                  email: "",
-                }));
-              }}
+              registration={register("email")}
               labelText="Email"
-              error={formErrors.email}
+              error={errors.email?.message}
               keyboardType="email"
               suffixIcon={<Mail size={20} />}
             />
 
             {/* Password */}
             <Input
-              value={password}
-              onChange={(value) => {
-                setPassword(value);
-                setFormErrors((prev) => ({
-                  ...prev,
-                  password: "",
-                }));
-              }}
+              registration={register("password")}
               labelText="Password"
-              error={formErrors.password}
+              error={errors.password?.message}
               isObscure={isPasswordHidden}
               suffixIcon={
                 isPasswordHidden ? <EyeOff size={20} /> : <Eye size={20} />
@@ -115,7 +88,7 @@ export default function RegistrationPage() {
             {/* Login Button */}
             <Button
               text="Login "
-              onClick={handleRegister}
+              onClick={handleSubmit(handleLogin)}
               width="100%"
               height={55}
             />
